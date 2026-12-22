@@ -6,6 +6,12 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [NeuroVision](https://github.com/TahaKlai/NeuroVision) · Python, PyTorch, Flask
+
+I built an interactive lab for exploring how a convolutional network reads handwritten digits. On the same 360 held-out images, the CNN classified 353 correctly and logistic regression classified 344. The lab lets you inspect the seven CNN errors, compare class scores and adjust a Grad-CAM overlay.
+
+[View the experiment and reproduction steps](https://github.com/TahaKlai/NeuroVision#digit-experiment)
+
 ### [RustSeek](https://github.com/TahaKlai/rustseek) · Rust, Axum, Tokio
 
 A search engine for local documents with an explainable ranking system. I implemented the inverted index and word-frequency scoring in Rust. The browser interface also supports in-tab folder search and a separate internet mode.

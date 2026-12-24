@@ -6,6 +6,12 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [CodeAtlas](https://github.com/TahaKlai/CodeAtlas) · Rust, Tree-sitter, Rayon
+
+I built a local CLI that maps Java type dependencies to source lines. It finds circular dependencies with Tarjan’s algorithm and traces which classes could be affected by a change using reverse breadth-first search.
+
+[Explore the Java example](https://github.com/TahaKlai/CodeAtlas#try-the-checkout-example) · [Review the parallel scan benchmarks](https://github.com/TahaKlai/CodeAtlas/blob/main/BENCHMARKS.md)
+
 ### [ClusterFlow](https://github.com/TahaKlai/ClusterFlow) · Go, gRPC, React, TypeScript
 
 A distributed computing platform built with Go, gRPC, React and TypeScript, featuring fault-tolerant execution, adaptive scheduling, real-time monitoring and reproducible performance experiments.

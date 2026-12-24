@@ -6,6 +6,14 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [ClusterFlow](https://github.com/TahaKlai/ClusterFlow) · Go, gRPC, React, TypeScript
+
+A distributed computing platform built with Go, gRPC, React and TypeScript, featuring fault-tolerant execution, adaptive scheduling, real-time monitoring and reproducible performance experiments.
+
+I built an interactive distributed fractal renderer that lets you interrupt a worker and watch automatic recovery. The platform supports six computational workloads. I evaluated five scheduling policies across 22,920 timed jobs on a single host and published the raw measurements.
+
+[Download v0.1.0](https://github.com/TahaKlai/ClusterFlow/releases/tag/v0.1.0) · [Watch the demo](https://github.com/TahaKlai/ClusterFlow/releases/download/v0.1.0/ClusterFlow.mp4) · [Reproduce the benchmarks](https://github.com/TahaKlai/ClusterFlow/blob/main/BENCHMARKS.md)
+
 ### [NeuroVision](https://github.com/TahaKlai/NeuroVision) · Python, PyTorch, Flask
 
 I built an interactive lab for exploring how a convolutional network reads handwritten digits. On the same 360 held-out images, the CNN classified 353 correctly and logistic regression classified 344. The lab lets you inspect the seven CNN errors, compare class scores and adjust a Grad-CAM overlay.

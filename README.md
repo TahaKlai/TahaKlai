@@ -6,6 +6,12 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [MiniDB](https://github.com/TahaKlai/MiniDB) — C++20, Linux, database internals
+
+I built a SQL engine with a persistent B+ tree and full-page redo logging. In the 10,000-order Studio demo, a range query returned the same eight rows with 2 logical page visits through the index and 189 through a scan.
+
+[Download v0.1.0](https://github.com/TahaKlai/MiniDB/releases/tag/v0.1.0) · [See Studio](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/desktop.png) · [Reproduce the benchmarks](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/BENCHMARKS.md)
+
 ### [FerrumHTTP](https://github.com/TahaKlai/FerrumHTTP) · Rust, TCP, HTTP/1.1
 
 I built a loopback HTTP server from TCP sockets using Rust’s standard library. A bounded queue hands connections to a fixed thread pool. Each worker parses requests incrementally and keeps unread bytes for the next request. The embedded HTML, CSS and JavaScript console shows live counters and lets you inspect GET, HEAD and POST responses. I used flate2 for gzip compression.

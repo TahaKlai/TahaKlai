@@ -6,6 +6,16 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [FerrumHTTP](https://github.com/TahaKlai/FerrumHTTP) · Rust, TCP, HTTP/1.1
+
+I built a loopback HTTP server from TCP sockets using Rust’s standard library. A bounded queue hands connections to a fixed thread pool. Each worker parses requests incrementally and keeps unread bytes for the next request. The embedded HTML, CSS and JavaScript console shows live counters and lets you inspect GET, HEAD and POST responses. I used flate2 for gzip compression.
+
+Across 2,400 verified local requests, moving from one worker to four raised median throughput with connection reuse from 4,220 to 5,248 requests/s. With fresh connections it fell from 2,389 to 2,175 requests/s. These short Windows trials measure client and server together. The server supports a subset of HTTP/1.1 and excludes TLS and chunked request bodies.
+
+[Download v0.1.0](https://github.com/TahaKlai/FerrumHTTP/releases/tag/v0.1.0) · [Reproduce the benchmarks](https://github.com/TahaKlai/FerrumHTTP/blob/v0.1.0/BENCHMARKS.md) · [Trace a request](https://github.com/TahaKlai/FerrumHTTP/blob/v0.1.0/LEARNING_GUIDE.md)
+
+[![FerrumHTTP browser console showing a live health request](https://raw.githubusercontent.com/TahaKlai/FerrumHTTP/v0.1.0/console.png)](https://github.com/TahaKlai/FerrumHTTP)
+
 ### [NovaShell](https://github.com/TahaKlai/NovaShell) · C17, Linux, POSIX
 
 I built a Unix shell to explore how processes share pipes and how the terminal routes Ctrl+C to a foreground job. The learning guide traces a command from quoted arguments to file descriptors, and the tests exercise job control in a pseudo-terminal.

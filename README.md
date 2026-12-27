@@ -6,11 +6,13 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
-### [CodeAtlas](https://github.com/TahaKlai/CodeAtlas) · Rust, Tree-sitter, Rayon
+### [CodeAtlas](https://github.com/TahaKlai/CodeAtlas) · Rust, Tree-sitter, React, TypeScript
 
-I built a local CLI that maps Java type dependencies to source lines. It finds circular dependencies with Tarjan’s algorithm and traces which classes could be affected by a change using reverse breadth-first search.
+I built a local architecture explorer for Java and TypeScript. It links dependencies to source lines, finds cycles and traces potential change impact. The browser simulator lets you remove an edge and see which components remain reachable without editing the repository.
 
-[Explore the Java example](https://github.com/TahaKlai/CodeAtlas#try-the-checkout-example) · [Review the parallel scan benchmarks](https://github.com/TahaKlai/CodeAtlas/blob/main/BENCHMARKS.md)
+On a synthetic 5,000-file Java project, my parallel scanner achieved a 3.03× median speedup over the sequential baseline. I also measured where incremental parsing helped and where it cost more than a fresh scan.
+
+[Download v0.1.0](https://github.com/TahaKlai/CodeAtlas/releases/tag/v0.1.0) · [View the explorer](https://github.com/TahaKlai/CodeAtlas/blob/main/docs/screens/explorer.png) · [Reproduce the experiments](https://github.com/TahaKlai/CodeAtlas/blob/main/BENCHMARKS.md)
 
 ### [ClusterFlow](https://github.com/TahaKlai/ClusterFlow) · Go, gRPC, React, TypeScript
 

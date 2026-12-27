@@ -6,6 +6,12 @@ I build tools that help people understand a decision, from why a document ranks 
 
 ## Selected work
 
+### [NovaShell](https://github.com/TahaKlai/NovaShell) · C17, Linux, POSIX
+
+I built a Unix shell to explore how processes share pipes and how the terminal routes Ctrl+C to a foreground job. The learning guide traces a command from quoted arguments to file descriptors, and the tests exercise job control in a pseudo-terminal.
+
+[Download v0.1.0](https://github.com/TahaKlai/NovaShell/releases/tag/v0.1.0) · [Read the learning guide](https://github.com/TahaKlai/NovaShell/blob/main/LEARNING_GUIDE.md) · [See the terminal demo](https://github.com/TahaKlai/NovaShell#terminal-demo)
+
 ### [CodeAtlas](https://github.com/TahaKlai/CodeAtlas) · Rust, Tree-sitter, React, TypeScript
 
 I built a local architecture explorer for Java and TypeScript. It links dependencies to source lines, finds cycles and traces potential change impact. The browser simulator lets you remove an edge and see which components remain reachable without editing the repository.

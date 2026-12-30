@@ -1,45 +1,34 @@
 # Taha Klai
 
-Software engineer working on databases, developer tools and distributed systems.
+**Software engineer · Backend systems, developer tools and applied machine learning**
 
-I build tools that make it easier to see what a program is doing. My latest projects let you follow a SQL query down to a disk page, a function call down to a stack frame, or a cache eviction through a restart.
+I build software that shows how it works. You can interrupt a worker in ClusterFlow, step through a recursive call in AtlasLang or inspect a misclassified digit in NeuroVision.
 
-## Systems you can explore
+[Distributed systems](#distributed-systems-and-networking) · [Databases](#database-engines) · [Developer tools](#developer-tools-and-languages) · [Machine learning and search](#machine-learning-and-search) · [Applications](#applications)
 
-| **[MiniDB](https://github.com/TahaKlai/MiniDB)** · C++20 | **[AtlasLang](https://github.com/TahaKlai/AtlasLang)** · OCaml | **[PulseDB](https://github.com/TahaKlai/PulseDB)** · Go |
-| --- | --- | --- |
-| [![Query plan comparison](https://raw.githubusercontent.com/TahaKlai/MiniDB/v0.1.0/desktop.png)](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/desktop.png) | [![Bytecode debugger](https://raw.githubusercontent.com/TahaKlai/AtlasLang/main/docs/desktop.png)](https://github.com/TahaKlai/AtlasLang/blob/main/docs/desktop.png) | [![Cache eviction console](https://raw.githubusercontent.com/TahaKlai/PulseDB/main/docs/desktop.png)](https://github.com/TahaKlai/PulseDB/blob/main/docs/desktop.png) |
-| Compare two query plans | Step through recursion | Watch a key get evicted |
+## Distributed systems and networking
 
-### [MiniDB](https://github.com/TahaKlai/MiniDB) · C++20, Linux, database internals
+| **[ClusterFlow](https://github.com/TahaKlai/ClusterFlow)** · Go · gRPC · React | **[FerrumHTTP](https://github.com/TahaKlai/FerrumHTTP)** · Rust · TCP |
+| --- | --- |
+| [![Distributed Mandelbrot renderer](https://raw.githubusercontent.com/TahaKlai/ClusterFlow/main/docs/images/mandelbrot.jpg)](https://github.com/TahaKlai/ClusterFlow/blob/main/docs/images/mandelbrot.jpg) | [![HTTP console](https://raw.githubusercontent.com/TahaKlai/FerrumHTTP/main/console.png)](https://github.com/TahaKlai/FerrumHTTP/blob/main/console.png) |
+| Interrupt a worker mid-render and watch another worker finish its assignment. I compared five scheduling policies across 22,920 timed jobs on one host. | Follow an HTTP request from socket to worker thread. In 2,400 local requests, four workers improved median throughput with connection reuse but slowed fresh connections. |
+| [Watch demo](https://github.com/TahaKlai/ClusterFlow/releases/download/v0.1.0/ClusterFlow.mp4) · [Benchmarks](https://github.com/TahaKlai/ClusterFlow/blob/main/BENCHMARKS.md) · [Download](https://github.com/TahaKlai/ClusterFlow/releases/tag/v0.1.0) | [Trace a request](https://github.com/TahaKlai/FerrumHTTP/blob/main/LEARNING_GUIDE.md) · [Benchmarks](https://github.com/TahaKlai/FerrumHTTP/blob/main/BENCHMARKS.md) · [Download](https://github.com/TahaKlai/FerrumHTTP/releases/tag/v0.1.0) |
 
-I built a SQL engine with a persistent B+ tree and full-page redo logging. In the 10,000-order Studio demo, a range query returned the same eight rows with 2 logical page visits through the index and 189 through a scan.
+## Database engines
 
-[Download v0.1.0](https://github.com/TahaKlai/MiniDB/releases/tag/v0.1.0) · [See Studio](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/desktop.png) · [Reproduce the benchmarks](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/BENCHMARKS.md)
+| **[MiniDB](https://github.com/TahaKlai/MiniDB)** · C++20 · Linux | **[PulseDB](https://github.com/TahaKlai/PulseDB)** · Go · RESP2 |
+| --- | --- |
+| [![Query plans](https://raw.githubusercontent.com/TahaKlai/MiniDB/main/desktop.png)](https://github.com/TahaKlai/MiniDB/blob/main/desktop.png) | [![Cache eviction lab](https://raw.githubusercontent.com/TahaKlai/PulseDB/main/docs/desktop.png)](https://github.com/TahaKlai/PulseDB/blob/main/docs/desktop.png) |
+| In the 10,000-order demo, the B+ tree found the same eight rows as a full scan with **2 logical page visits instead of 189**. | Watch a write evict a key. PulseDB logs the eviction and replacement together so a restart can replay both changes. |
+| [Storage guide](https://github.com/TahaKlai/MiniDB/blob/main/GUIDE.md) · [Benchmarks](https://github.com/TahaKlai/MiniDB/blob/main/BENCHMARKS.md) · [Download](https://github.com/TahaKlai/MiniDB/releases/tag/v0.1.0) | [Walkthrough](https://github.com/TahaKlai/PulseDB/blob/main/LEARNING.md) · [Benchmarks](https://github.com/TahaKlai/PulseDB/blob/main/BENCHMARKS.md) · [LRU vs LFU](https://github.com/TahaKlai/PulseDB/blob/main/EXPERIMENTS.md) |
 
-### [AtlasLang](https://github.com/TahaKlai/AtlasLang) · OCaml, compilers, virtual machines
+## Developer tools and languages
 
-I implemented two ways to run the same statically typed language. One evaluator walks the syntax tree, while a compiler emits instructions for a stack machine. I compare their results to catch mistakes in the compiler and VM. The debugger lets you replay a recursive call and see where each return value lands.
-
-[Trace a program](https://github.com/TahaKlai/AtlasLang/blob/main/LEARNING.md) · [Compare execution methods](https://github.com/TahaKlai/AtlasLang/blob/main/BENCHMARKS.md)
-
-### [PulseDB](https://github.com/TahaKlai/PulseDB) · Go, TCP, in-memory storage
-
-What happens if a write evicts a key and the server restarts? PulseDB records the eviction and replacement together in its append-only log. The console shows which keys leave the cache, and a restart experiment checks what comes back.
-
-[Run the recovery demo](https://github.com/TahaKlai/PulseDB/blob/main/LEARNING.md) · [Explore the benchmarks](https://github.com/TahaKlai/PulseDB/blob/main/BENCHMARKS.md)
-
-## More selected work
-
-### [FerrumHTTP](https://github.com/TahaKlai/FerrumHTTP) · Rust, TCP, HTTP/1.1
-
-I built a loopback HTTP server from TCP sockets using Rust’s standard library. A bounded queue hands connections to a fixed thread pool. Each worker parses requests incrementally and keeps unread bytes for the next request. The embedded HTML, CSS and JavaScript console shows live counters and lets you inspect GET, HEAD and POST responses. I used flate2 for gzip compression.
-
-Across 2,400 verified local requests, moving from one worker to four raised median throughput with connection reuse from 4,220 to 5,248 requests/s. With fresh connections it fell from 2,389 to 2,175 requests/s. These short Windows trials measure client and server together. The server supports a subset of HTTP/1.1 and excludes TLS and chunked request bodies.
-
-[Download v0.1.0](https://github.com/TahaKlai/FerrumHTTP/releases/tag/v0.1.0) · [Reproduce the benchmarks](https://github.com/TahaKlai/FerrumHTTP/blob/v0.1.0/BENCHMARKS.md) · [Trace a request](https://github.com/TahaKlai/FerrumHTTP/blob/v0.1.0/LEARNING_GUIDE.md)
-
-[![FerrumHTTP browser console showing a live health request](https://raw.githubusercontent.com/TahaKlai/FerrumHTTP/v0.1.0/console.png)](https://github.com/TahaKlai/FerrumHTTP)
+| **[CodeAtlas](https://github.com/TahaKlai/CodeAtlas)** · Rust · Tree-sitter · React | **[AtlasLang](https://github.com/TahaKlai/AtlasLang)** · OCaml · Bytecode VM |
+| --- | --- |
+| [![Dependency explorer](https://raw.githubusercontent.com/TahaKlai/CodeAtlas/main/docs/screens/explorer.png)](https://github.com/TahaKlai/CodeAtlas/blob/main/docs/screens/explorer.png) | [![Call stack](https://raw.githubusercontent.com/TahaKlai/AtlasLang/main/docs/desktop.png)](https://github.com/TahaKlai/AtlasLang/blob/main/docs/desktop.png) |
+| Remove a dependency in a simulation and see whether a cycle disappears. On a synthetic 5,000-file Java project, parallel scanning delivered a **3.03× median speedup**. | Step through a recursive function and watch each return value move up the stack. I compare the bytecode VM with a tree evaluator to catch execution errors. |
+| [Impact view](https://github.com/TahaKlai/CodeAtlas/blob/main/docs/screens/impact.png) · [Benchmarks](https://github.com/TahaKlai/CodeAtlas/blob/main/BENCHMARKS.md) · [Download](https://github.com/TahaKlai/CodeAtlas/releases/tag/v0.1.0) | [Language](https://github.com/TahaKlai/AtlasLang/blob/main/LANGUAGE.md) · [Walkthrough](https://github.com/TahaKlai/AtlasLang/blob/main/LEARNING.md) · [Benchmarks](https://github.com/TahaKlai/AtlasLang/blob/main/BENCHMARKS.md) |
 
 ### [NovaShell](https://github.com/TahaKlai/NovaShell) · C17, Linux, POSIX
 
@@ -47,31 +36,19 @@ I built a Unix shell to explore how processes share pipes and how the terminal r
 
 [Download v0.1.0](https://github.com/TahaKlai/NovaShell/releases/tag/v0.1.0) · [Read the learning guide](https://github.com/TahaKlai/NovaShell/blob/main/LEARNING_GUIDE.md) · [See the terminal demo](https://github.com/TahaKlai/NovaShell#terminal-demo)
 
-### [CodeAtlas](https://github.com/TahaKlai/CodeAtlas) · Rust, Tree-sitter, React, TypeScript
+## Machine learning and search
 
-I built a local architecture explorer for Java and TypeScript. It links dependencies to source lines, finds cycles and traces potential change impact. The browser simulator lets you remove an edge and see which components remain reachable without editing the repository.
+### [NeuroVision](https://github.com/TahaKlai/NeuroVision) · Python · PyTorch · Flask
 
-On a synthetic 5,000-file Java project, my parallel scanner achieved a 3.03× median speedup over the sequential baseline. I also measured where incremental parsing helped and where it cost more than a fresh scan.
+[![NeuroVision error analysis](https://raw.githubusercontent.com/TahaKlai/NeuroVision/main/mistake.png)](https://github.com/TahaKlai/NeuroVision)
 
-[Download v0.1.0](https://github.com/TahaKlai/CodeAtlas/releases/tag/v0.1.0) · [View the explorer](https://github.com/TahaKlai/CodeAtlas/blob/main/docs/screens/explorer.png) · [Reproduce the experiments](https://github.com/TahaKlai/CodeAtlas/blob/main/BENCHMARKS.md)
+On 360 held-out handwritten digits, my CNN classified **353** correctly and logistic regression classified **344**. Explore the seven CNN mistakes, compare class scores and adjust a Grad-CAM overlay.
 
-### [ClusterFlow](https://github.com/TahaKlai/ClusterFlow) · Go, gRPC, React, TypeScript
+[Reproduce the experiment](https://github.com/TahaKlai/NeuroVision#digit-experiment) · [Image classification](https://github.com/TahaKlai/NeuroVision/blob/main/classification.png)
 
-A distributed computing platform built with Go, gRPC, React and TypeScript, featuring fault-tolerant execution, adaptive scheduling, real-time monitoring and reproducible performance experiments.
+### [RustSeek](https://github.com/TahaKlai/rustseek) · Rust · Axum · Tokio
 
-I built an interactive distributed fractal renderer that lets you interrupt a worker and watch automatic recovery. The platform supports six computational workloads. I evaluated five scheduling policies across 22,920 timed jobs on a single host and published the raw measurements.
-
-[Download v0.1.0](https://github.com/TahaKlai/ClusterFlow/releases/tag/v0.1.0) · [Watch the demo](https://github.com/TahaKlai/ClusterFlow/releases/download/v0.1.0/ClusterFlow.mp4) · [Reproduce the benchmarks](https://github.com/TahaKlai/ClusterFlow/blob/main/BENCHMARKS.md)
-
-### [NeuroVision](https://github.com/TahaKlai/NeuroVision) · Python, PyTorch, Flask
-
-I built an interactive lab for exploring how a convolutional network reads handwritten digits. On the same 360 held-out images, the CNN classified 353 correctly and logistic regression classified 344. The lab lets you inspect the seven CNN errors, compare class scores and adjust a Grad-CAM overlay.
-
-[View the experiment and reproduction steps](https://github.com/TahaKlai/NeuroVision#digit-experiment)
-
-### [RustSeek](https://github.com/TahaKlai/rustseek) · Rust, Axum, Tokio
-
-A search engine for local documents with an explainable ranking system. I implemented the inverted index and word-frequency scoring in Rust. The browser interface also supports in-tab folder search and a separate internet mode.
+Search English and French documents with an inverted index. In the bundled example, the first result contains “rust” once and “ownership” twice. The CLI shows how those matches add up to a score of three.
 
 **Try it** · Clone the [repository](https://github.com/TahaKlai/rustseek) and run this from the project root.
 
@@ -79,12 +56,16 @@ A search engine for local documents with an explainable ranking system. I implem
 cargo run -- search examples/corpus "rust ownership" --explain
 ```
 
-### Vita Digital CRM · Java 17, Spring Boot, Angular, MySQL
+## Applications
 
-For my software engineering graduation project, I built a CRM for a language training centre. Administrators can review a proposed timetable before publishing it. Students can see their progress and the reasons behind course suggestions.
+### Vita Digital CRM · Graduation project · Java 17 · Spring Boot · Angular
 
-I separated the rules that rank courses from the local Ollama assistant that answers questions about aggregate indicators. That lets the two features be tested independently.
+During my internship at Vita Digital, I developed a CRM for Vita Formation, a language centre in Ariana. Administrators can review and adjust a proposed timetable before publishing it. Students receive notifications, track attendance and see why a course fits their goals.
 
-## What I'm exploring
+I kept the course ranking rules separate from the local Ollama assistant, which answers administrators’ questions using aggregate indicators.
 
-How do we measure whether a change to a search algorithm actually improves the results? My next RustSeek experiment compares term frequency with BM25 on the same set of queries.
+| Project | What you can explore | Technologies |
+| --- | --- | --- |
+| [Construction Management](https://github.com/TahaKlai/ConstructionManagment) | Track project tasks, worked hours, supplier invoices and budget lines across a web client and API. | Angular · Spring Boot |
+| [Vortex](https://github.com/TahaKlai/Vortex) | Follow donation requests, centre reservations and stock management through the [web controllers](https://github.com/TahaKlai/Vortex/tree/main/src/Controller). | PHP · Symfony |
+| [Hémotransfert](https://github.com/TahaKlai/pi-hemotrasfert) | Explore desktop forms for managing volunteer and company profiles, from JavaFX screens to database operations. | Java · JavaFX · JDBC |

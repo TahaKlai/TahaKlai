@@ -1,16 +1,35 @@
 # Taha Klai
 
-Software engineer focused on software architecture, search and backend development.
+Software engineer working on databases, developer tools and distributed systems.
 
-I build tools that help people understand a decision, from why a document ranks first to why a course fits a student's schedule.
+I build tools that make it easier to see what a program is doing. My latest projects let you follow a SQL query down to a disk page, a function call down to a stack frame, or a cache eviction through a restart.
 
-## Selected work
+## Systems you can explore
 
-### [MiniDB](https://github.com/TahaKlai/MiniDB) — C++20, Linux, database internals
+| **[MiniDB](https://github.com/TahaKlai/MiniDB)** · C++20 | **[AtlasLang](https://github.com/TahaKlai/AtlasLang)** · OCaml | **[PulseDB](https://github.com/TahaKlai/PulseDB)** · Go |
+| --- | --- | --- |
+| [![Query plan comparison](https://raw.githubusercontent.com/TahaKlai/MiniDB/v0.1.0/desktop.png)](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/desktop.png) | [![Bytecode debugger](https://raw.githubusercontent.com/TahaKlai/AtlasLang/main/docs/desktop.png)](https://github.com/TahaKlai/AtlasLang/blob/main/docs/desktop.png) | [![Cache eviction console](https://raw.githubusercontent.com/TahaKlai/PulseDB/main/docs/desktop.png)](https://github.com/TahaKlai/PulseDB/blob/main/docs/desktop.png) |
+| Compare two query plans | Step through recursion | Watch a key get evicted |
+
+### [MiniDB](https://github.com/TahaKlai/MiniDB) · C++20, Linux, database internals
 
 I built a SQL engine with a persistent B+ tree and full-page redo logging. In the 10,000-order Studio demo, a range query returned the same eight rows with 2 logical page visits through the index and 189 through a scan.
 
 [Download v0.1.0](https://github.com/TahaKlai/MiniDB/releases/tag/v0.1.0) · [See Studio](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/desktop.png) · [Reproduce the benchmarks](https://github.com/TahaKlai/MiniDB/blob/v0.1.0/BENCHMARKS.md)
+
+### [AtlasLang](https://github.com/TahaKlai/AtlasLang) · OCaml, compilers, virtual machines
+
+I implemented two ways to run the same statically typed language. One evaluator walks the syntax tree, while a compiler emits instructions for a stack machine. I compare their results to catch mistakes in the compiler and VM. The debugger lets you replay a recursive call and see where each return value lands.
+
+[Trace a program](https://github.com/TahaKlai/AtlasLang/blob/main/LEARNING.md) · [Compare execution methods](https://github.com/TahaKlai/AtlasLang/blob/main/BENCHMARKS.md)
+
+### [PulseDB](https://github.com/TahaKlai/PulseDB) · Go, TCP, in-memory storage
+
+What happens if a write evicts a key and the server restarts? PulseDB records the eviction and replacement together in its append-only log. The console shows which keys leave the cache, and a restart experiment checks what comes back.
+
+[Run the recovery demo](https://github.com/TahaKlai/PulseDB/blob/main/LEARNING.md) · [Explore the benchmarks](https://github.com/TahaKlai/PulseDB/blob/main/BENCHMARKS.md)
+
+## More selected work
 
 ### [FerrumHTTP](https://github.com/TahaKlai/FerrumHTTP) · Rust, TCP, HTTP/1.1
 
